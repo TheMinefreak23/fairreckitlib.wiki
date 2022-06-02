@@ -1,7 +1,8 @@
 # Experiment Configuration
-When running an experiment with the FairRecKit library, you will need a configuration file. This file has a few required settings which are explained below.
+When running an experiment with the FairRecKit library, you will need a configuration file. This file has a few required and optional settings which are explained below.
 
 ## Example
+Here is an example of an experiment configuration file:
 ```
 name: 1_Recommender_Temporal
 type: recommendation
@@ -11,12 +12,12 @@ top_K: 10
 [model pipeline configuration]
 [evaluation pipeline configuration (optional)]
 ```
-
+where the last 3 lines are more configuration lines, which are explained on their respective wiki pages (also linked below).
 ## Name
-The name provided here will be the name of the file that is saved at the end of the experiment, and should therefore be unique if you plan on running multiple experiments and saving them to the same folder. You are **required** to enter a value here.
+The name provided here will be the name of the file that is saved at the end of the experiment, and should therefore be unique if you plan on running multiple experiments and saving them to the same folder. You are **required** to enter a value here, there is no default.
 
 ## Type
-This is the type of experiment you want to run. This can either be `recommendation` or `prediction`. It is **required** to provide a value here.
+This is the type of experiment you want to run. This can either be `recommendation` or `prediction`. It is **required** to provide a value here, there is no default.
 
 ## Rated Items Filter
 An optional setting for whether or not you want to include known user-item ratings in the final recommended items. This value can be either `true` or `false` and will default to `true` when no value is provided. This setting is **only for recommender experiments**.
