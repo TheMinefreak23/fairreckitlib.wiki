@@ -17,10 +17,12 @@ evaluation:
 - name: MRR 
 - name: RMSE
 - name: MAE
+- name: MAPE
+- name: MSE
 - name: Item Coverage
 - name: User Coverage
 ```
 
 ## Metrics
-All available metrics are shown in the example above. The parameter for the *@K metrics is the value for K and is optional. This will default to top_k when not provided. All other metrics do not have any parameters.
-The *@K metrics and the MRR metric are only available for recommendations.
+All available metrics are shown in the example above. The parameter for the *@K metrics is the value for K and is optional. This will default to top_k when not provided. All other metrics do not have any parameters.\
+The *@K metrics and the MRR metric are **only available for recommendations**.
