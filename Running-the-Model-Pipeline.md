@@ -33,7 +33,11 @@ There are three model libraries available in the FairRecKit library: [Implicit](
 For every model, it is **required** to provide the name of the algorithm you want to use. Duplicate names are allowed and will be numbered to be able to differentiate them. Parameters are optional for every algorithm. Each individual parameter can be either specified or left out to use the default values.
 
 ### Implicit
-Listed below are all the Implicit algorithms and their parameter options (accepted only for recommendations):
+* [AlternatingLeastSquares](https://implicit.readthedocs.io/en/latest/als.html)
+* [BayesianPersonalizedRanking](https://implicit.readthedocs.io/en/latest/bpr.html)
+* [LogisticMatrixFactorization](https://implicit.readthedocs.io/en/latest/lmf.html)
+
+Below is a configuration example containing all the Implicit algorithms and their parameter options (accepted only for recommendations):
 ```
 models:
   Implicit:
@@ -64,7 +68,14 @@ models:
       regularization: 0.6
 ```
 ### LensKit
-Listed below are all the LensKit algorithms and their parameter options (accepted for both predictions and recommendations):
+* [BiasedMF](https://lkpy.readthedocs.io/en/stable/mf.html#lenskit.algorithms.als.BiasedMF)
+* [ImplicitMF](https://lkpy.readthedocs.io/en/stable/mf.html#lenskit.algorithms.als.ImplicitMF)
+* [ItemItem](https://lkpy.readthedocs.io/en/stable/knn.html#lenskit.algorithms.item_knn.ItemItem)
+* [PopScore](https://lkpy.readthedocs.io/en/stable/basic.html?highlight=popscore#lenskit.algorithms.basic.PopScore)
+* [Random](https://lkpy.readthedocs.io/en/stable/basic.html?highlight=popscore#lenskit.algorithms.basic.Random)
+* [UserUser](https://lkpy.readthedocs.io/en/stable/knn.html#lenskit.algorithms.user_knn.UserUser)
+
+Below is a configuration example containing all the LensKit algorithms and their parameter options (accepted for both predictions and recommendations):
 ```
 models:
   LensKit:
@@ -107,7 +118,21 @@ models:
 ```
 
 ### Surprise
-Listed below are all the Surprise algorithms and their parameter options (accepted for both predictions and recommendations):
+* [BaselineOnlyALS](https://surprise.readthedocs.io/en/stable/basic_algorithms.html?highlight=baselineonly#surprise.prediction_algorithms.baseline_only.BaselineOnly)
+* [BaselineOnlySGD](https://surprise.readthedocs.io/en/stable/basic_algorithms.html?highlight=baselineonly#surprise.prediction_algorithms.baseline_only.BaselineOnly)
+* [CoClustering](https://surprise.readthedocs.io/en/stable/co_clustering.html#surprise.prediction_algorithms.co_clustering.CoClustering)
+* [KNNBasic](https://surprise.readthedocs.io/en/stable/knn_inspired.html#surprise.prediction_algorithms.knns.KNNBasic)
+* [KNNBaselineALS](https://surprise.readthedocs.io/en/stable/knn_inspired.html#surprise.prediction_algorithms.knns.KNNBaseline)
+* [KNNBaselineSGD](https://surprise.readthedocs.io/en/stable/knn_inspired.html#surprise.prediction_algorithms.knns.KNNBaseline)
+* [KNNWithMeans](https://surprise.readthedocs.io/en/stable/knn_inspired.html#surprise.prediction_algorithms.knns.KNNWithMeans)
+* [KNNWithZScore](https://surprise.readthedocs.io/en/stable/knn_inspired.html#surprise.prediction_algorithms.knns.KNNWithZScore)
+* [NMF](https://surprise.readthedocs.io/en/stable/matrix_factorization.html#surprise.prediction_algorithms.matrix_factorization.NMF)
+* [NormalPredictor](https://surprise.readthedocs.io/en/stable/basic_algorithms.html#surprise.prediction_algorithms.random_pred.NormalPredictor)
+* [SlopeOne](https://surprise.readthedocs.io/en/stable/slope_one.html#surprise.prediction_algorithms.slope_one.SlopeOne)
+* [SVD](https://surprise.readthedocs.io/en/stable/matrix_factorization.html#surprise.prediction_algorithms.matrix_factorization.SVD)
+* [SVDPP](https://surprise.readthedocs.io/en/stable/matrix_factorization.html#surprise.prediction_algorithms.matrix_factorization.SVDpp)
+
+Below is a configuration example containing all the Surprise algorithms and their parameter options (accepted for both predictions and recommendations):
 ```
 models:
   Surprise:
