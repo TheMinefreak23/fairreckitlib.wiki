@@ -29,7 +29,7 @@ models:
 ```
 
 ## Models
-There are currently three libraries available in the FairRecKit library: [Implicit](https://implicit.readthedocs.io/en/latest/index.html), [LensKit](https://lkpy.readthedocs.io/en/stable/) and [Surprise](https://surprise.readthedocs.io/en/stable/prediction_algorithms_package.html). Each has a number of available algorithms to choose from. For more specific information about one of these libraries, please click on them to be referred to their documentation.
+There are currently three model libraries available in the FairRecKit library: [Implicit](https://implicit.readthedocs.io/en/latest/index.html), [LensKit](https://lkpy.readthedocs.io/en/stable/) and [Surprise](https://surprise.readthedocs.io/en/stable/prediction_algorithms_package.html). Each has a number of available algorithms to choose from. For more specific information about one of these libraries, please click on them to be referred to their documentation.
 For every model, it is **required** to provide the name of the algorithm you want to use. Duplicate names are allowed and will be numbered to be able to differentiate them. Parameters are optional for every algorithm. Each individual parameter can be either specified or left out to use the default values.
 
 ### Implicit
