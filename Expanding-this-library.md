@@ -8,3 +8,6 @@ The base classes you need to add new approaches are located in model/algorithms/
 
 For example, the Implicit library is used in the FairRecKit lib by making an ImplicitRecommender class, which is based on the Recommender class, which is based on the BaseRecommender, which is based on the BaseAlgorithm class. Keep this in mind when making your own MyRecommender class.
 As mentioned previously, this library makes use of the factory pattern. For recommenders and predictors, this is used for choosing which algorithm to use. So, when implementing your own recommenders or predictors, you will need a factory which creates a recommender/predictor with the desired algorithm and parameters.
+
+# Adding new metrics
+Coming soon!
