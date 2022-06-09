@@ -59,6 +59,6 @@ Rexmex coverage metrics:
 The parameter for the *@K metrics is the value for K and is optional. This will default to top_k when not provided, which is specified in the experiment configuration. All other metrics do not have any parameters that can be given in the configuration file.\
 The *@K metrics and the MRR metric are **only available for recommendations**.
 
-## Subgroups
-It is possible to only calculate metrics for a subgroup of the results (e.g. you only want to know how well it performed for female users). This can be done by adding configuration lines for a subgroup. More detailed explanation about filtering in general is available on the [data pipeline page](https://github.com/TheMinefreak23/fairreckitlib/wiki/Running-the-Data-Pipeline#filtering).
-The only extra thing needed here is specifying the name of the data set.
+## Subgroups (Filtering)
+It is possible to only calculate metrics for a subgroup of the results (e.g. you only want to know how well it performed for female users). This can be done by adding configuration lines to filter the data. More detailed explanation about filtering in general is available on the [data pipeline page](https://github.com/TheMinefreak23/fairreckitlib/wiki/Running-the-Data-Pipeline#filtering).
+The only difference here is that the filtering `subset` line needs to be proceeded by `subgroup` and the name of the dataset.
