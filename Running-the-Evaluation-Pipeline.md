@@ -27,7 +27,8 @@ evaluation:
 ```
 
 ## Metrics
-All available metrics are shown in the example above. 
+All available metrics are shown in the example above.
+
 LensKit accuracy metrics:
 * [HR@K](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html?highlight=hit_ratio#lenskit.metrics.topn.hit)
 * [NDCG@K](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html?highlight=hit_ratio#lenskit.metrics.topn.ndcg)
