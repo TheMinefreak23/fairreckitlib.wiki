@@ -30,23 +30,23 @@ evaluation:
 All available metrics are shown in the example above.
 
 LensKit accuracy metrics:
-* [HR@K](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html?highlight=hit_ratio#lenskit.metrics.topn.hit)
-* [NDCG@K](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html?highlight=hit_ratio#lenskit.metrics.topn.ndcg)
-* [P@K](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html?highlight=hit_ratio#lenskit.metrics.topn.precision)
-* [R@K](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html?highlight=hit_ratio#lenskit.metrics.topn.recall)
-* [MRR](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html?highlight=hit_ratio#lenskit.metrics.topn.recip_rank)
+* [HR@K](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html#lenskit.metrics.topn.hit)
+* [NDCG@K](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html#lenskit.metrics.topn.ndcg)
+* [P@K](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html#lenskit.metrics.topn.precision)
+* [R@K](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html#lenskit.metrics.topn.recall)
+* [MRR](https://lkpy.readthedocs.io/en/stable/evaluation/topn-metrics.html#lenskit.metrics.topn.recip_rank)
 
 LensKit rating metrics:
-* [RMSE](https://lkpy.readthedocs.io/en/stable/evaluation/predict-metrics.html?highlight=predict.mae#lenskit.metrics.predict.rmse)
-* [MAE](https://lkpy.readthedocs.io/en/stable/evaluation/predict-metrics.html?highlight=predict.mae#lenskit.metrics.predict.mae)
+* [RMSE](https://lkpy.readthedocs.io/en/stable/evaluation/predict-metrics.html#lenskit.metrics.predict.rmse)
+* [MAE](https://lkpy.readthedocs.io/en/stable/evaluation/predict-metrics.html#lenskit.metrics.predict.mae)
 
 Rexmex rating metrics:
-* [MAPE](https://rexmex.readthedocs.io/en/latest/modules/root.html?highlight=mape#rexmex.metrics.rating.mean_absolute_percentage_error)
-* [MSE](https://rexmex.readthedocs.io/en/latest/modules/root.html?highlight=mape#rexmex.metrics.rating.mean_squared_error)
+* [MAPE](https://rexmex.readthedocs.io/en/latest/modules/root.html#rexmex.metrics.rating.mean_absolute_percentage_error)
+* [MSE](https://rexmex.readthedocs.io/en/latest/modules/root.html#rexmex.metrics.rating.mean_squared_error)
 
 Rexmex coverage metrics:
-* [ItemCoverage](https://rexmex.readthedocs.io/en/latest/modules/root.html?highlight=mape#rexmex.metrics.coverage.item_coverage)
-* [UserCoverage](https://rexmex.readthedocs.io/en/latest/modules/root.html?highlight=mape#rexmex.metrics.coverage.user_coverage)
+* [ItemCoverage](https://rexmex.readthedocs.io/en/latest/modules/root.html#rexmex.metrics.coverage.item_coverage)
+* [UserCoverage](https://rexmex.readthedocs.io/en/latest/modules/root.html#rexmex.metrics.coverage.user_coverage)
 
 The parameter for the *@K metrics is the value for K and is optional. This will default to top_k when not provided, which is specified in the experiment configuration. All other metrics do not have any parameters that can be given in the configuration file.\
 The *@K metrics and the MRR metric are **only available for recommendations**.
