@@ -29,6 +29,7 @@ This is the number of items you want to recommend per user. This setting is opti
 When running an experiment, the data goes through multiple pipelines to calculate the final result, and will therefore need configuration for these pipelines.
 
 ## [Model Pipeline](https://github.com/TheMinefreak23/fairreckitlib/wiki/Data-Pipeline#model-pipeline-configuration)
+After processing the data you want to use in your experiment, one or multiple algorithms can be run on this data. Algorithms (also called approaches) from multiple other libraries are available for use, but it is possible to [expand this library](https://github.com/TheMinefreak23/fairreckitlib/wiki/Expanding-this-library) by adding your own.
 
 ## [Evaluation Pipeline](https://github.com/TheMinefreak23/fairreckitlib/wiki/Data-Pipeline#evaluation-pipeline-configuration)
 This pipeline is optional, unlike the data and model pipelines. This pipeline is used after the recommender/predictor results have been calculated and is used to calculate how good the results are.
