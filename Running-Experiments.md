@@ -33,4 +33,4 @@ After processing the data you want to use in your experiment, one or multiple al
 There are two types of approaches you can choose from: recommendations and predictions. Predictions are predicted ratings for single user-item pairs in the data (e.g. it predicts how much Alice would like Coldplay), while recommendations are a list of recommended items for a user based on these predicted ratings (e.g. it recommends 2 Coldplay songs to Alice because it predicted high ratings for Alice).
 
 ## [Evaluation Pipeline](https://github.com/TheMinefreak23/fairreckitlib/wiki/Data-Pipeline#evaluation-pipeline-configuration)
-This pipeline is optional, unlike the data and model pipelines. This pipeline is used after the recommender/predictor results have been calculated and is used to calculate how good the results are.
+This pipeline is optional, unlike the data and model pipelines. This pipeline is used after the recommender/predictor results have been calculated and is used to calculate how good the results are. This is done by using metrics. Some standard metrics are available, but similar to approaches these can be added to this library if you want to.
