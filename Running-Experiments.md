@@ -1,3 +1,4 @@
+[[/images/ExperimentPipeline.png|diagram of the data pipeline]]
 # Experiment Configuration
 When running an experiment with the FairRecKit library, you will need a configuration file. This file has a few required and optional settings which are explained below.
 
