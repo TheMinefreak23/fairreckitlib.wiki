@@ -4,6 +4,7 @@ This is the documentation for the FairRecKit library, which accompanies the [Fai
 
 Thanks to the following libraries for making this project possible by providing their code for anyone to use:
 * [Implicit](https://implicit.readthedocs.io/en/latest/index.html)
-* [LensKit](https://lkpy.readthedocs.io/en/stable/)
+* [LensKit](https://lkpy.readthedocs.io/en/stable/)\
+Michael D. Ekstrand. 2020. LensKit for Python: Next-Generation Software for Recommender Systems Experiments. In <cite>Proceedings of the 29th ACM International Conference on Information and Knowledge Management</cite> (CIKM ‘20). DOI:[10.1145/3340531.3412778](https://dx.doi.org/10.1145/3340531.3412778). arXiv:[1809.03125](https://arxiv.org/abs/1809.03125) [cs.IR].
 * [Surprise](https://surprise.readthedocs.io/en/stable/index.html)
 * [Rexmex](https://rexmex.readthedocs.io/en/latest/index.html)
