@@ -1,3 +1,4 @@
+[[/images/EvaluationPipeline.png|diagram of the data pipeline]]
 # Evaluation Pipeline Configuration
 If you'd like to use the evaluation pipeline, you will need a configuration file to run it. Multiple duplicate metric names are allowed, they will be numbered to be able to differentiate. Note that if you are running an experiment, the evaluation pipeline is optional and therefore this configuration part too.
 
