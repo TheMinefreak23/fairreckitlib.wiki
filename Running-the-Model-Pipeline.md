@@ -1,3 +1,4 @@
+[[/images/ModelPipeline.png|diagram of the data pipeline]]
 # Model Pipeline Configuration
 If you'd like to use the model pipeline, you will need a configuration file to run it. At least one valid model entry needs to succeed after parsing all invalid entries, because, of course, you cannot run anything without any valid models.
 
