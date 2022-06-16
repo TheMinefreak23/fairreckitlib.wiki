@@ -2,7 +2,7 @@ This library was made to be modular and easily extendable. This page describes h
 The FairRecKit library makes use of factory patterns, which means that there are a lot of foundations in place on which you can build.
 On this page, Python code examples are used so you can get a good idea of what your code should look like.
 
-# Adding new objects
+# Adding new objects to factories
 The library often creates objects and their respective parameters. Here is how it's done:
 ```python
 def create_object(name: str, params: Dict[str, Any], **kwargs) -> Any:
@@ -41,7 +41,7 @@ def create_object_params() -> ConfigParameters:
 ```
 If you want to add a new object to a Factory, use the `add_obj` function. The name of the object is the key in a factory. You also need to pass the function to create the object and the function to create the object parameters (or None, when no parameters are needed).
 
-# Adding new data modifiers
+# Adding new data modifiers to factories
 Data modifiers are also objects and behave similarly, but include some standard variables:
 ```python
 def create_data_modifier_object(name: str, params: Dict[str, Any], **kwargs) -> DataModifier:
@@ -90,15 +90,122 @@ class NewFilter(DataFilter):
 ```
 
 # Adding new converters
+You can add your own class for converting ratings in a dataframe, which is based on the RatingConverter class:
+```python
+class NewConverter(RatingConverter):
 
+    def run(self, dataframe: pd.DataFrame) -> pd.DataFrame:
+        """Add logic here to modify the 'rating' column of the dataframe
+
+        parameters can be defined yourself in the factory and will be available in
+        self.params (Dict[str, Any])
+        """
+```
+
+# Adding new splitters
+You can add your own splitter class, which is based on the DataSplitter class:
+```python
+class NewSplitter(DataSplitter):
+
+    def run(self, dataframe: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
+        """Add logic here to split the dataframe into a train and test set
+
+        self.test_ratio is available for the ratio that is needed for this
+
+        parameters can be defined yourself in the factory and will be available in
+        self.params (Dict[str, Any])
+        """
+```
 
 # Adding new predictors/recommenders
 This library already makes use of a variety of algorithms from the Implicit, Surprise, and LensKit libraries. However, if you have another library, or your own code, you would like to add, here is how:
+```python
+class NewPredictor(Predictor):
 
-The base classes you need to add new approaches are located in model/algorithms/. Depending on which type, you need to make either a recommender or predictor. The algorithm needs to be able to train on the train set, which is then used in either recommending or predicting.
+    def on_train(self, train_set: Any) -> None:
+        """Add logic here to train the predictor
 
-For example, the Implicit library is used in the FairRecKit lib by making an ImplicitRecommender class, which is based on the Recommender class, which is based on the BaseRecommender, which is based on the BaseAlgorithm class. Keep this in mind when making your own MyRecommender class.
-As mentioned previously, this library makes use of the factory pattern. For recommenders and predictors, this is used for choosing which algorithm to use. So, when implementing your own recommenders or predictors, you will need a factory which creates a recommender/predictor with the desired algorithm and parameters.
+        train_set can be anything you want based on a matrix that is used.
+        self.num_threads is available for the number of threads that may be used for training
+
+        there are already 2 matrices available for use:
+        1) MatrixDataframe: uses a pandas.Dataframe as the train_set
+        2) MatrixCSR: uses a scipy.sparse.csr_matrix as the train_set
+
+        these matrices are created and passed from the predictor pipeline
+        """
+
+    def on_predict(self, user: int, item: int) -> float:
+        """Add logic here to predict a rating for the specified user and item
+
+        returning NaN is allowed
+        """
+
+    def on_predict_batch(self, user_item_pairs: pd.DataFrame) -> pd.DataFrame:
+        """OPTIONAL give your own implementation for a batch prediction for
+        all user-item pairs that are specified
+
+        self.num_threads is available for the number of threads that may be used for predicting
+
+        returns dataframe with the 'user' 'item' and 'prediction' columns
+        """
+
+
+class NewRecommender(Recommender):
+
+    def on_train(self, train_set: Any) -> None:
+        """Add logic here to train the recommender
+
+        train_set can be anything you want based on a matrix that is used.
+        self.num_threads is available for the number of threads that may be used for training
+
+        for the rest same as with Predictor, but the matrix is passed from the recommendation pipeline
+        """
+
+    def on_recommend(self, user: int, num_items: int) -> pd.DataFrame:
+        """Add logic here to recommend num_items for user
+
+        self.rated_items_filter is available whether to include already known ratings or not
+
+        expect dataframe with 'item' and 'score' columns with length the same as num_items, sorted on 'score' in descending order
+        """
+
+    def on_recommend_batch(self, users: List[int], num_items: int) -> pd.DataFrame:
+        """OPTIONAL give your own implementation for a batch recommendation for
+        all users that are specified
+
+        expect dataframe with 'rank' 'user' 'item' 'score' columns, where each user is sorted on 'score' (and thus 'rank') in descending order
+        """
+```
+If you want to define a new predictor and recommender, instead of copying it and making a NewRecommender class, you can wrap the existing NewPredictor as a `FRK.TopK` recommender.
+
+## Adding a new algorithm using LensKit
+1) Implement the [LensKit recommender interface](https://lkpy.readthedocs.io/en/stable/interfaces.html)
+## Adding a new algorithm using Surprise
+
+## Adding a new algorithm using Implicit
+
+
 
 # Adding new metrics
-Coming soon!
+You can add your own metric class, which is based on the BaseMetric class:
+```python
+class NewMetric(BaseMetric):
+
+    def __init__(
+            self,
+            name: str,
+            params: Dict[str, Any]):
+        BaseMetric.__init__(self, name, params,
+                    requires_test_set=True, # DEFAULT, this metric does need a test set to compute the evaluation
+                    requires_train_set=False) # DEFAULT, this metric does NOT need a train set to compute the evaluation
+
+    def on_evaluate(self, eval_sets: EvaluationSets) -> float:
+        """Add logic here to calculate the evaluation
+
+        Depending on the constructor the eval_sets expose the needed sets:
+        1) eval_sets.ratings  <- computed model ratings
+        2) eval_sets.train <- train set when constructor True was specified, otherwise None
+        3) eval_sets.test  <- test set when constructor True was specified, otherwise None
+        """
+```
