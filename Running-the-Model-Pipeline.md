@@ -119,6 +119,7 @@ models:
 ```
 
 ### Surprise
+Note that this library only works with **explicit** ratings up to 100. LastFM datasets are implicit, which means you would need to convert those ratings before using a Surprise algorithm on them.
 * [BaselineOnlyALS](https://surprise.readthedocs.io/en/stable/basic_algorithms.html?highlight=baselineonly#surprise.prediction_algorithms.baseline_only.BaselineOnly)
 * [BaselineOnlySGD](https://surprise.readthedocs.io/en/stable/basic_algorithms.html?highlight=baselineonly#surprise.prediction_algorithms.baseline_only.BaselineOnly)
 * [CoClustering](https://surprise.readthedocs.io/en/stable/co_clustering.html#surprise.prediction_algorithms.co_clustering.CoClustering)
