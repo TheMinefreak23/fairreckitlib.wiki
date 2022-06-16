@@ -1,5 +1,5 @@
 This library was made to be modular and easily extendable. This page describes how you could add your own code to the library to use it in experiments.
-The FairRecKit library makes use of factory patterns, which means that there are a lot of foundations in place on which you can build.
+The FairRecKit library makes use of factory patterns and class inheritance, which means that there are a lot of foundations in place on which you can build.
 On this page, Python code examples are used so you can get a good idea of what your code should look like.
 
 # Adding new objects to factories
