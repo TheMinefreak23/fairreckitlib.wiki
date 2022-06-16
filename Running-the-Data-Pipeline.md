@@ -64,7 +64,7 @@ Function to get the available splitters (not per dataset or matrix):
 
 ## Filtering
 Data can be filtered to contain only certain values. Possible options are filtering on artist gender and country; user gender, -age, and -country; and country count.
-Multiple filters can be applied and can be written down as a `filter_pass`. Each filter will be applied individually before merging them all back together. At least one of these passes needs to succeed in order to generate a subset.
+Multiple filters can be applied and multiple can be written down in a `filter_pass`. Each filter pass will be applied and each filter within a pass will be applied **sequentially** before merging the results from each filter pass back together. At least one of these passes needs to succeed in order to generate a subset. Note that merging means a union of data, not an intersection. Doing a filter pass `Female & 15-20` and `Female & 20-35` will give you data containing `Female 15-35`, *not* `Female 20`.
 The name used for the filter must be the name of a valid column in the data set. Gender and country are categorical filters, country count is a count filter, while age is a numerical filter.
 Providing a name but no parameters will make the filter return the same data, unaltered.
 Function to get the available filters, sorted on dataset and matrix:
