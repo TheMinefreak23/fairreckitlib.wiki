@@ -180,12 +180,17 @@ class NewRecommender(Recommender):
 If you want to define a new predictor and recommender, instead of copying it and making a NewRecommender class, you can wrap the existing NewPredictor as a `FRK.TopK` recommender.
 
 ## Adding a new algorithm using LensKit
-1) Implement the [LensKit recommender interface](https://lkpy.readthedocs.io/en/stable/interfaces.html)
+1) Implement the `lenskit.Predictor` of `lenskit.Recommender` [interface](https://lkpy.readthedocs.io/en/stable/interfaces.html)
+2) Wrap it in `FRK.LensKitPredictor` or `FRK.LensKitRecommender` (or wrap the predictor as recommender using `FRK.TopK`)
+3) Add them to the factory in `lenskit_factory.py`
+
 ## Adding a new algorithm using Surprise
+1) Implement the `surprise.AlgoBase` [interface](https://surprise.readthedocs.io/en/stable/building_custom_algo.html)
+2) Wrap it in `FRK.SurprisePredictor` (or wrap that again in a `FRK.Topk` for a recommender)
+3) Add it to the factory in `surprise_factory.py`
 
 ## Adding a new algorithm using Implicit
-
-
+This is a complicated process, as you need both a CPU and GPU implementation. There is little to no documentation available for this, so we cannot provide a guide.
 
 # Adding new metrics
 You can add your own metric class, which is based on the BaseMetric class:
