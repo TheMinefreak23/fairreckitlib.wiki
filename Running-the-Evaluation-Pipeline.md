@@ -57,7 +57,7 @@ Rexmex coverage metrics:
 * [ItemCoverage](https://rexmex.readthedocs.io/en/latest/modules/root.html#rexmex.metrics.coverage.item_coverage)
 * [UserCoverage](https://rexmex.readthedocs.io/en/latest/modules/root.html#rexmex.metrics.coverage.user_coverage)
 
-The parameter for the *@K metrics is the value for K and is optional. This will default to top_k when not provided, which is specified in the experiment configuration. All other metrics do not have any parameters that can be given in the configuration file.\
+The parameter for the *@K metrics is the value for K and is optional. This will default to top_k when not provided, which is specified in the experiment configuration. All other metrics do not have any parameters that can be given in the configuration file.
 
 Metrics that measure accuracy, *@K metrics and MRR, are **only available for recommendations**.
 
