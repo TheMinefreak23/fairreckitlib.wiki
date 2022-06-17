@@ -82,6 +82,9 @@ class NewFilter(DataFilter):
         parameters can be defined yourself in the factory and will be available in
         self.params (Dict[str, Any])
 
+        self.dataset (Dataset) the dataset
+        self.matrix_name (str) matrix name
+
         There are already three generic filters available for purpose of:
         1) numerical: filter based on a column on (RangeParam) integers
         2) categorical: filter based on a column on (MultiOptionParam) strings
