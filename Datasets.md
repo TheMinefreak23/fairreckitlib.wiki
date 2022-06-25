@@ -73,7 +73,7 @@ item: DatasetIndexConfig
 ## RatingMatrixConfig
 ```
 rating_min: (float) needs to be > 0.0
-rating_max: (float) needs to be >= min_rating
+rating_max: (float) needs to be >= rating_min
 rating_type: (str) needs to be either 'explicit' or 'implicit'
 ```
 
